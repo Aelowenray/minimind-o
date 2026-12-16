@@ -669,3 +669,28 @@ https://github.com/user-attachments/assets/3e8d0a76-282d-4a9d-9726-a954cf80198a
 # 📜 许可协议
 
 本仓库遵循 [Apache-2.0 License](LICENSE) 开源协议。
+
+
+## CSRF Protection
+
+minimind-o enables CSRF protection by default.
+
+### How it works
+- Double Submit Cookie pattern
+- Cookie `XSRF-TOKEN` set on first GET
+- Must send `X-XSRF-TOKEN` header on all mutating requests
+- Automatic in Angular/React with axios/fetch interceptors
+
+### Exempt paths (safe)
+```yaml
+repo:
+  security:
+    csrf:
+      exempt-paths:
+        - /api/auth/login
+        - /api/auth/refresh
+        - /actuator/health
+```
+
+### Disable CSRF for pure API sites
+If you use only bearer tokens (no cookies), CSRF is not needed and can be disabled.
